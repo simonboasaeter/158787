@@ -1,4 +1,9 @@
 @import url("../css/header.css");
 
-:root {
+body,
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
 }

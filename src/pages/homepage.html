@@ -1,1 +1,68 @@
-homepage
+<div>
+  <section>
+    <div
+      style="
+        background-image: url(&quot;/assets/images/background.JPG&quot;);
+        background-size: cover;
+        background-position: center;
+        width: 100dvw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 300px;
+        padding: 5rem;
+      "
+    >
+      <div
+        style="
+          color: white;
+          display: flex;
+          flex-direction: column;
+          width: fit-content;
+        "
+      >
+        <h1 style="font-size: 5rem">Norske fiskearter</h1>
+        <h2 style="font-size: 2rem">
+          Utforsk livet i norske elver, innsjøer og hav.
+        </h2>
+        <input
+          type="text"
+          placeholder="Søk etter en fiskeart"
+          style="
+            margin-top: 1rem;
+            height: 40px;
+            border-radius: 20px;
+            padding: 0px 1rem;
+          "
+        />
+      </div>
+    </div>
+  </section>
+  <section>
+    <div style="padding: 2rem">
+      <div
+        style="
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+        "
+      >
+        <div style="display: flex; gap: 6px">
+          <button>Alle arter</button>
+          <button>Feskvann</button>
+          <button>Saltvann</button>
+        </div>
+
+        <div style="display: flex; gap: 6px">
+          <label for="sort">Sorter etter</label>
+          <select id="sort">
+            <option value="name">Name</option>
+            <option value="date">Date</option>
+            <option value="relevance">Relevance</option>
+          </select>
+        </div>
+      </div>
+      <div id="cards-container"></div>
+    </div>
+  </section>
+</div>
