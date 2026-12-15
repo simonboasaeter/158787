@@ -39,7 +39,7 @@
     </div>
   </section>
   <section>
-    <div style="padding: 2rem">
+    <div style="margin: 2rem 5rem">
       <div
         style="
           display: flex;
@@ -48,9 +48,27 @@
         "
       >
         <div style="display: flex; gap: 6px">
-          <button>Alle arter</button>
-          <button>Feskvann</button>
-          <button>Saltvann</button>
+          <button
+            id="all-species"
+            class="homepage__filter-button"
+            @click="filterSpecies(event,'all')"
+          >
+            Alle arter
+          </button>
+          <button
+            id="freshwater"
+            class="homepage__filter-button"
+            @click="filterSpecies(event,'freshwater')"
+          >
+            Feskvann
+          </button>
+          <button
+            id="saltwater"
+            class="homepage__filter-button"
+            @click="filterSpecies(event,'saltwater')"
+          >
+            Saltvann
+          </button>
         </div>
 
         <div style="display: flex; gap: 6px">
