@@ -3,7 +3,40 @@
 body,
 h1,
 h2,
+h3,
+h4,
+h5,
+h6,
 p {
   margin: 0;
   padding: 0;
+}
+
+.homepage__filter-button {
+  border: 1px solid darkgreen;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: none;
+}
+
+.homepage__filter-button:selected {
+  background: darkgreen;
+  color: white;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+  padding: 1rem;
+}
+
+#cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
 }
