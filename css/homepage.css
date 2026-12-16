@@ -108,6 +108,39 @@
   margin-top: 1.5rem;
 }
 
+/* Empty search results */
+
+.homepage__empty {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.homepage__empty h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.homepage__empty p {
+  font-size: 1.125rem;
+  color: #555555;
+  margin-bottom: 1.5rem;
+}
+
+.homepage__reset-button {
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 2rem;
+  background-color: #005653;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.homepage__reset-button:hover {
+  background-color: #003f3d;
+}
+
 /* Desktop */
 
 @media (min-width: 64rem) {

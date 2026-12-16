@@ -15,17 +15,36 @@ function filterSpecies(type) {
   return species.filter((fish) => fish.type === type);
 }
 
+// Search by Norwegian or scientific name
+function searchSpecies(speciesList) {
+  const searchInput = document.getElementById("search");
+  const searchTerm = searchInput.value.toLowerCase().trim();
+
+  return speciesList.filter((fish) => {
+    return (
+      fish.title.toLowerCase().includes(searchTerm) ||
+      fish.latinTitle.toLowerCase().includes(searchTerm)
+    );
+  });
+}
+
 function setSelectedSpecies(type) {
   selectedSpecies = type;
 
   const buttons = document.querySelectorAll(".homepage__filter-button");
+  const emptyMessage = document.getElementById("empty-message");
 
   buttons.forEach((button) => {
     button.classList.toggle("selected", button.dataset.type === type);
   });
 
   const filteredSpecies = filterSpecies(selectedSpecies);
-  const sortedSpecies = sortSpecies(filteredSpecies);
+  const searchedSpecies = searchSpecies(filteredSpecies);
+  const sortedSpecies = sortSpecies(searchedSpecies);
+
+  if (emptyMessage) {
+    emptyMessage.hidden = Boolean(sortedSpecies.length);
+  }
 
   renderSpecies(sortedSpecies);
 }
@@ -247,6 +266,14 @@ function initializeSorting() {
   });
 }
 
+function initializeSearch() {
+  const searchInput = document.getElementById("search");
+
+  searchInput.addEventListener("input", () => {
+    setSelectedSpecies(selectedSpecies);
+  });
+}
+
 // Check local storage for favourite species
 function loadSavedData() {
   const savedFavourites = localStorage.getItem("favourites");
@@ -268,6 +295,7 @@ async function initialize() {
   if (currentPage === "homepage") {
     initializeFilterButtons();
     initializeSorting();
+    initializeSearch();
     setSelectedSpecies(selectedSpecies);
   }
 
