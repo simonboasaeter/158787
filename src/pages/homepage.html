@@ -1,85 +1,55 @@
-<div>
-  <section>
-    <div
-      style="
-        background-image: url(&quot;/assets/images/background.JPG&quot;);
-        background-size: cover;
-        background-position: center;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: 300px;
-        padding: 5rem;
-      "
-    >
-      <div
-        style="
-          color: white;
-          display: flex;
-          flex-direction: column;
-          width: fit-content;
-        "
-      >
-        <h1 style="font-size: 5rem">Norske fiskearter</h1>
-        <h2 style="font-size: 2rem">
-          Utforsk livet i norske elver, innsjøer og hav.
-        </h2>
-        <input
-          type="text"
-          placeholder="Søk etter en fiskeart"
-          style="
-            margin-top: 1rem;
-            height: 40px;
-            border-radius: 20px;
-            padding: 0px 1rem;
-          "
-        />
-      </div>
+<div class="homepage">
+  <section class="homepage__hero">
+    <div class="homepage__hero-content">
+      <h1 class="homepage__title">Norske fiskearter</h1>
+
+      <p class="homepage__subtitle">
+        Utforsk livet i norske elver, innsjøer og hav.
+      </p>
+
+      <input
+        id="search"
+        class="homepage__search"
+        type="search"
+        placeholder="Søk etter en fiskeart"
+      />
     </div>
   </section>
-  <section>
-    <div style="margin: 2rem 5rem">
-      <div
-        style="
-          display: flex;
-          flex-direction: row;
-          justify-content: space-between;
-        "
-      >
-        <div style="display: flex; gap: 6px">
-          <button
-            id="all-species"
-            class="homepage__filter-button"
-            @click="filterSpecies(event,'all')"
-          >
-            Alle arter
-          </button>
-          <button
-            id="freshwater"
-            class="homepage__filter-button"
-            @click="filterSpecies(event,'freshwater')"
-          >
-            Feskvann
-          </button>
-          <button
-            id="saltwater"
-            class="homepage__filter-button"
-            @click="filterSpecies(event,'saltwater')"
-          >
-            Saltvann
-          </button>
-        </div>
 
-        <div style="display: flex; gap: 6px">
-          <label for="sort">Sorter etter</label>
-          <select id="sort">
-            <option value="name">Name</option>
-            <option value="date">Date</option>
-            <option value="relevance">Relevance</option>
-          </select>
-        </div>
+  <section class="homepage__content">
+    <div class="homepage__controls">
+      <div class="homepage__filters">
+        <button class="homepage__filter-button" data-type="all" type="button">
+          Alle arter
+        </button>
+
+        <button
+          class="homepage__filter-button"
+          data-type="freshwater"
+          type="button"
+        >
+          Ferskvann
+        </button>
+
+        <button
+          class="homepage__filter-button"
+          data-type="saltwater"
+          type="button"
+        >
+          Saltvann
+        </button>
       </div>
-      <div id="cards-container"></div>
+
+      <div class="homepage__sorting">
+        <label for="sort">Sorter etter</label>
+
+        <select id="sort" class="homepage__sort">
+          <option value="ascending">Navn A–Å</option>
+          <option value="descending">Navn Å–A</option>
+        </select>
+      </div>
     </div>
+
+    <div id="cards-container" class="homepage__cards"></div>
   </section>
 </div>
