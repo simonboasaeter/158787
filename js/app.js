@@ -42,9 +42,9 @@ function sortSpecies(speciesList) {
   const sortedSpecies = [...speciesList];
 
   if (sortOrder === "ascending") {
-    sortedSpecies.sort((a, b) => a.title.localeCompare(b.title, "nb"));
+    sortedSpecies.sort((lhs, rhs) => lhs.title.localeCompare(rhs.title, "nb"));
   } else {
-    sortedSpecies.sort((a, b) => b.title.localeCompare(a.title, "nb"));
+    sortedSpecies.sort((lhs, rhs) => rhs.title.localeCompare(lhs.title, "nb"));
   }
 
   return sortedSpecies;
