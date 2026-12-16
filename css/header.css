@@ -2,17 +2,17 @@
   display: flex;
   justify-content: end;
   align-items: center;
-  padding: 1rem;
+  padding: var(--space-medium);
 }
 
 .header__nav {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-medium);
 }
 
 .header__link {
   display: flex;
-  font-size: 1rem;
+  font-size: var(--font-size-body);
   font-weight: 600;
   color: #005653;
   text-decoration: none;

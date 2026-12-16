@@ -5,7 +5,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: 19rem;
-  padding: 2rem 1rem;
+  padding: var(--space-xl) var(--space-medium);
   background-image:
     linear-gradient(to right, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15)),
     url("../assets/images/background.JPG");
@@ -20,18 +20,18 @@
 }
 
 .homepage__title {
-  font-size: 3rem;
+  font-size: var(--font-size-title);
 }
 
 .homepage__subtitle {
   font-size: 1.25rem;
-  margin-top: 0.5rem;
+  margin-top: var(--space-small);
 }
 
 .homepage__search {
   width: 100%;
   max-width: 40rem;
-  margin-top: 1rem;
+  margin-top: var(--space-medium);
   padding: 0.75rem 1.25rem;
   border: none;
   border-radius: 2rem;
@@ -42,13 +42,13 @@
 /* Main content */
 
 .homepage__content {
-  margin: 2rem 1rem;
+  margin: var(--space-xl) var(--space-medium);
 }
 
 .homepage__controls {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-medium);
 }
 
 /* Filter buttons */
@@ -56,11 +56,11 @@
 .homepage__filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-small);
 }
 
 .homepage__filter-button {
-  padding: 0.5rem 1rem;
+  padding: var(--space-small) var(--space-medium);
   border: 1px solid #005653;
   border-radius: 2rem;
   background-color: transparent;
@@ -83,7 +83,7 @@
 .homepage__sorting {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-small);
 }
 
 .homepage__sorting label {
@@ -91,7 +91,7 @@
 }
 
 .homepage__sort {
-  padding: 0.5rem 1rem;
+  padding: var(--space-small) var(--space-medium);
   border: 1px solid #005653;
   border-radius: 0.5rem;
   background-color: #ffffff;
@@ -99,35 +99,26 @@
   cursor: pointer;
 }
 
-/* Species grid */
-
-.homepage__cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
 /* Empty search results */
 
 .homepage__empty {
   text-align: center;
-  padding: 4rem 1rem;
+  padding: 4rem var(--space-medium);
 }
 
 .homepage__empty h2 {
   font-size: 2rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-small);
 }
 
 .homepage__empty p {
   font-size: 1.125rem;
   color: #555555;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-large);
 }
 
 .homepage__reset-button {
-  padding: 1rem 1.5rem;
+  padding: var(--space-medium) var(--space-large);
   border: none;
   border-radius: 2rem;
   background-color: #005653;
@@ -157,11 +148,7 @@
   }
 
   .homepage__content {
-    margin: 2rem 5rem;
-  }
-
-  .homepage__cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: var(--space-xl) 5rem;
   }
 
   .homepage__controls {

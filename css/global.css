@@ -1,6 +1,16 @@
 :root {
   --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
+
+  --font-size-body: 1rem;
+  --font-size-title: 3rem;
+  --font-size-title-desktop: 4rem;
+
+  /* Spacing */
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 1.5rem;
+  --space-xl: 2rem;
 }
 
 body,

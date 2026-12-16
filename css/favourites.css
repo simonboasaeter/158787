@@ -1,23 +1,23 @@
 .favourites {
-  margin: 2rem 1rem;
+  margin: var(--space-xl) var(--space-medium);
 }
 
 .favourites__title {
-  font-size: 3rem;
+  font-size: var(--font-size-title);
 }
 
 .favourites__description {
-  margin-top: 0.5rem;
-  font-size: 1rem;
+  margin-top: var(--space-small);
+  font-size: var(--font-size-body);
 }
 
 /* Empty favourites */
 
 .favourites__empty {
   margin-top: 3rem;
-  padding: 2rem;
+  padding: var(--space-xl);
   text-align: center;
-  font-size: 1rem;
+  font-size: var(--font-size-body);
   color: #555555;
 }
 
@@ -25,8 +25,8 @@
 
 .favourites__link {
   display: flex;
-  margin-top: 2rem;
-  font-size: 1rem;
+  margin-top: var(--space-xl);
+  font-size: var(--font-size-body);
   font-weight: 600;
   color: #005653;
   text-decoration: none;
@@ -40,10 +40,10 @@
 
 @media (min-width: 64rem) {
   .favourites {
-    margin: 2rem 5rem;
+    margin: var(--space-xl) 5rem;
   }
 
   .favourites__title {
-    font-size: 4rem;
+    font-size: var(--font-size-title-desktop);
   }
 }
