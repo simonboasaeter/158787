@@ -3,7 +3,7 @@ import { species } from "./species.js";
 
 // State variables
 let selectedSpecies = "all";
-const favouriteSpecies = [];
+let favouriteSpecies = [];
 const currentPage = document.body.dataset.page;
 
 // Filtering
@@ -25,7 +25,23 @@ function setSelectedSpecies(type) {
   });
 
   const filteredSpecies = filterSpecies(selectedSpecies);
-  renderSpecies(filteredSpecies);
+  const sortedSpecies = sortSpecies(filteredSpecies);
+
+  renderSpecies(sortedSpecies);
+}
+
+// Sorting
+function sortSpecies(speciesList) {
+  const sortOrder = document.getElementById("sort").value;
+  const sortedSpecies = [...speciesList];
+
+  if (sortOrder === "ascending") {
+    sortedSpecies.sort((a, b) => a.title.localeCompare(b.title, "nb"));
+  } else {
+    sortedSpecies.sort((a, b) => b.title.localeCompare(a.title, "nb"));
+  }
+
+  return sortedSpecies;
 }
 
 // Favourites
@@ -37,6 +53,20 @@ function toggleFavourite(title) {
   } else {
     favouriteSpecies.splice(index, 1);
   }
+
+  localStorage.setItem("favourites", JSON.stringify(favouriteSpecies));
+}
+
+function renderFavourites() {
+  const favourites = species.filter((fish) =>
+    favouriteSpecies.includes(fish.title),
+  );
+
+  const emptyMessage = document.getElementById("empty-message");
+
+  emptyMessage.hidden = favourites.length > 0;
+
+  renderSpecies(favourites);
 }
 
 function getFavouriteIcon(title) {
@@ -73,19 +103,26 @@ function createSpeciesCard(fish) {
 
   const favouriteButton = card.querySelector(".card__favourite");
 
+  updateFavouriteButton(favouriteButton, fish.title);
+
   favouriteButton.addEventListener("click", () => {
     toggleFavourite(fish.title);
-    updateFavouriteButton();
+
+    if (currentPage === "favourites") {
+      renderFavourites();
+    } else {
+      updateFavouriteButton(favouriteButton, fish.title);
+    }
   });
 
   return card;
 }
 
-function updateFavouriteButton() {
-  const isFavourite = favouriteSpecies.includes(fish.title);
+function updateFavouriteButton(button, title) {
+  const isFavourite = favouriteSpecies.includes(title);
 
-  favouriteButton.classList.toggle("card__favourite--active", isFavourite);
-  favouriteButton.textContent = getFavouriteIcon(fish.title);
+  button.classList.toggle("card__favourite--active", isFavourite);
+  button.textContent = getFavouriteIcon(title);
 }
 
 function renderSpecies(speciesList) {
@@ -93,7 +130,9 @@ function renderSpecies(speciesList) {
 
   cardsContainer.innerHTML = "";
 
-  speciesList.forEach((fish) => {
+  const sortedSpecies = sortSpecies(speciesList);
+
+  sortedSpecies.forEach((fish) => {
     const card = createSpeciesCard(fish);
     cardsContainer.appendChild(card);
   });
@@ -122,9 +161,27 @@ function initializeFilterButtons() {
   }
 }
 
+function initializeSorting() {
+  const sortSelect = document.getElementById("sort");
+
+  sortSelect.addEventListener("change", () => {
+    setSelectedSpecies(selectedSpecies);
+  });
+}
+
+// Check local storage for favourite species
+function loadSavedData() {
+  const savedFavourites = localStorage.getItem("favourites");
+  if (savedFavourites) {
+    favouriteSpecies = JSON.parse(savedFavourites);
+  }
+}
+
 // Determine the current page and initialize components accordingly
 
 async function initialize() {
+  loadSavedData();
+
   await Promise.all([
     loadComponent("#header", "./src/components/header.html"),
     loadComponent("#footer", "./src/components/footer.html"),
@@ -132,11 +189,12 @@ async function initialize() {
 
   if (currentPage === "homepage") {
     initializeFilterButtons();
+    initializeSorting();
     setSelectedSpecies(selectedSpecies);
   }
 
   if (currentPage === "favourites") {
-    renderFavourites();
+    renderFavourites(favouriteSpecies);
   }
 }
 
