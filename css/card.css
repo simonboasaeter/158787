@@ -82,3 +82,22 @@
 .badge--saltwater {
   background-color: #bde3f5;
 }
+
+/* Species grid */
+
+.homepage__cards,
+.favourites__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Desktop */
+
+@media (min-width: 64rem) {
+  .homepage__cards,
+  .favourites__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
