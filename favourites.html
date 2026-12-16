@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mine favoritter</title>
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/favourites.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+
+  <body data-page="favourites">
+    <header id="header" class="header"></header>
+
+    <main class="favourites">
+      <h1 class="favourites__title">Mine favoritter</h1>
+
+      <p class="favourites__description">
+        Her finner du fiskeartene du har lagret.
+      </p>
+
+      <div id="cards-container" class="favourites__cards"></div>
+
+      <p id="empty-message" class="favourites__empty" hidden>
+        Du har ingen favoritter ennå.
+      </p>
+
+      <a class="favourites__link" href="./index.html"> Utforsk flere arter </a>
+    </main>
+
+    <footer id="footer" class="footer"></footer>
+  </body>
+</html>
