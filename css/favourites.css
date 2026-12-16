@@ -19,16 +19,16 @@
   margin-top: 3rem;
   padding: 2rem;
   text-align: center;
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: #555555;
 }
 
 /* Navigation link */
 
 .favourites__link {
-  display: inline-block;
+  display: flex;
   margin-top: 2rem;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #005653;
   text-decoration: none;

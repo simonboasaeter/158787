@@ -1,0 +1,110 @@
+.specie {
+  margin: 2rem 1rem;
+  color: #071e2a;
+}
+
+.specie__back {
+  display: flex;
+  margin-bottom: 2rem;
+  color: #005653;
+  font-weight: 600;
+}
+
+/* Keep the facts directly below the illustration. */
+.specie__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.specie__image-container {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.specie__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.specie__facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.specie__fact {
+  padding: 1rem;
+  background-color: #fff;
+  border: 1px solid #d4e4df;
+  border-top: 0.25rem solid #005653;
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.specie__fact-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #005653;
+}
+
+.specie__fact p {
+  margin: 0;
+}
+
+/* Species information */
+.specie__information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.specie__title {
+  font-size: 3rem;
+}
+
+.specie__scientific-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.specie__subtitle {
+  margin-top: 1rem;
+  font-size: 2rem;
+}
+
+.specie__description {
+  font-size: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .specie {
+    margin: 2rem 3rem;
+  }
+
+  .specie__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .specie {
+    margin: 2rem 5rem;
+  }
+
+  .specie__details {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 3rem;
+  }
+
+  .specie__title {
+    font-size: 4rem;
+  }
+}

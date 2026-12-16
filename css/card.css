@@ -39,6 +39,20 @@
   font-weight: 400;
 }
 
+.card__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-grow: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card__link:hover .card__title {
+  text-decoration: underline;
+}
+
 /* Favourite button */
 
 .card__favourite {
@@ -48,14 +62,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
   border: none;
   background-color: transparent;
   color: #071e2a;
   font-size: 2rem;
-  line-height: 1;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -68,9 +81,9 @@
 /* Habitat badges */
 
 .badge {
-  padding: 0.25rem 1rem;
+  padding: 6px 1rem;
   border-radius: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #071e2a;
 }

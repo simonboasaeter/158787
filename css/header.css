@@ -4,3 +4,20 @@
   align-items: center;
   padding: 1rem;
 }
+
+.header__nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.header__link {
+  display: flex;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #005653;
+  text-decoration: none;
+}
+
+.header__link:hover {
+  text-decoration: underline;
+}
