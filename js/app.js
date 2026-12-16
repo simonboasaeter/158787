@@ -85,15 +85,12 @@ function createSpeciesCard(fish) {
   card.classList.add("card");
 
   card.innerHTML = `
+  <a class="card__link" href="./specie.html?id=${fish.id}">
     <img
       class="card__image"
       src="${fish.image}"
       alt="${fish.title}"
     />
-
-    <button type="button" class="card__favourite">
-      ${getFavouriteIcon(fish.title)}
-    </button>
 
     <div class="card__content">
       <div>
@@ -105,7 +102,12 @@ function createSpeciesCard(fish) {
         ${translateSpeciesType(fish.type)}
       </span>
     </div>
-  `;
+  </a>
+
+  <button type="button" class="card__favourite">
+    ${getFavouriteIcon(fish.title)}
+  </button>
+`;
 
   const favouriteButton = card.querySelector(".card__favourite");
 
@@ -141,6 +143,76 @@ function renderSpecies(speciesList) {
   sortedSpecies.forEach((fish) => {
     const card = createSpeciesCard(fish);
     cardsContainer.appendChild(card);
+  });
+}
+
+// Display the selected species
+function renderSpecie() {
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get("id"));
+
+  const selectedSpecie = species.find((fish) => fish.id === id);
+  const container = document.getElementById("specie-container");
+
+  if (!selectedSpecie) {
+    container.innerHTML = "<p>Fant ikke fiskearten.</p>";
+    return;
+  }
+
+  document.title = selectedSpecie.title;
+
+  container.innerHTML = `
+    <article class="specie__details">
+      <div class="specie__image-container">
+        <img
+          class="specie__image"
+          src="${selectedSpecie.image}"
+          alt="${selectedSpecie.title}"
+        />
+
+        <div class="specie__facts"></div>
+      </div>
+
+      <div class="specie__information">
+        <h1 class="specie__title">
+          ${selectedSpecie.title}
+        </h1>
+
+        <p class="specie__scientific-name">
+          ${selectedSpecie.latinTitle}
+        </p>
+
+        <span class="badge badge--${selectedSpecie.type}">
+          ${translateSpeciesType(selectedSpecie.type)}
+        </span>
+
+        <h2 class="specie__subtitle">Om arten</h2>
+
+        <p class="specie__description">
+          ${selectedSpecie.description}
+        </p>
+      </div>
+    </article>
+  `;
+
+  renderFacts(selectedSpecie.facts);
+}
+
+// Display facts about the selected species
+function renderFacts(facts) {
+  const factsContainer = document.querySelector(".specie__facts");
+
+  facts.forEach((fact) => {
+    const factBox = document.createElement("section");
+
+    factBox.classList.add("specie__fact");
+
+    factBox.innerHTML = `
+      <h2 class="specie__fact-title">${fact.title}</h2>
+      <p>${fact.text}</p>
+    `;
+
+    factsContainer.appendChild(factBox);
   });
 }
 
@@ -201,6 +273,10 @@ async function initialize() {
 
   if (currentPage === "favourites") {
     renderFavourites(favouriteSpecies);
+  }
+
+  if (currentPage === "specie") {
+    renderSpecie();
   }
 }
 
