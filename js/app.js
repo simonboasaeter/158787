@@ -108,7 +108,7 @@ function createSpeciesCard(fish) {
     <img
       class="card__image"
       src="${fish.image}"
-      alt="${fish.title}"
+      alt="Bilde av ${fish.title}"
     />
 
     <div class="card__content">
@@ -186,7 +186,7 @@ function renderSpecie() {
         <img
           class="specie__image"
           src="${selectedSpecie.image}"
-          alt="${selectedSpecie.title}"
+          alt="Bilde av ${selectedSpecie.title}"
         />
 
         <div class="specie__facts"></div>
