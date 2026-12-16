@@ -1,0 +1,51 @@
+/* Favourites page */
+
+.favourites {
+  margin: 2rem 1rem;
+}
+
+.favourites__title {
+  font-size: 3rem;
+}
+
+.favourites__description {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Empty favourites */
+
+.favourites__empty {
+  margin-top: 3rem;
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.25rem;
+  color: #555555;
+}
+
+/* Navigation link */
+
+.favourites__link {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #005653;
+  text-decoration: none;
+}
+
+.favourites__link:hover {
+  text-decoration: underline;
+}
+
+/* Desktop */
+
+@media (min-width: 64rem) {
+  .favourites {
+    margin: 2rem 5rem;
+  }
+
+  .favourites__title {
+    font-size: 4rem;
+  }
+}
