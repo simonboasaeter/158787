@@ -1,8 +1,10 @@
 import { loadComponent } from "./load-components.js";
 import { species } from "./species.js";
 
+// State variables
 let selectedSpecies = "all";
 const favouriteSpecies = [];
+const currentPage = document.body.dataset.page;
 
 // Filtering
 function filterSpecies(type) {
@@ -120,17 +122,22 @@ function initializeFilterButtons() {
   }
 }
 
-// Load components before initializing page functionality
+// Determine the current page and initialize components accordingly
 
 async function initialize() {
   await Promise.all([
     loadComponent("#header", "./src/components/header.html"),
-    loadComponent("#app", "./src/pages/homepage.html"),
     loadComponent("#footer", "./src/components/footer.html"),
   ]);
 
-  initializeFilterButtons();
-  setSelectedSpecies(selectedSpecies);
+  if (currentPage === "homepage") {
+    initializeFilterButtons();
+    setSelectedSpecies(selectedSpecies);
+  }
+
+  if (currentPage === "favourites") {
+    renderFavourites();
+  }
 }
 
 initialize().catch(console.error);
