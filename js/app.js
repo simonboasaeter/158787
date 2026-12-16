@@ -32,7 +32,13 @@ function setSelectedSpecies(type) {
 
 // Sorting
 function sortSpecies(speciesList) {
-  const sortOrder = document.getElementById("sort").value;
+  const sortElement = document.getElementById("sort");
+
+  if (!sortElement) {
+    return speciesList;
+  }
+
+  const sortOrder = sortElement.value;
   const sortedSpecies = [...speciesList];
 
   if (sortOrder === "ascending") {
